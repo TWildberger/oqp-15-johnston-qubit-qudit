@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem15.isAbsolutelyPPT_of_isAbsolutelySeparable",
+    "OpenQuantumProblem15.separability_from_spectrum.variants.johnston_qubit_qudit_spectral_necessity",
+    "OpenQuantumProblem15.separability_from_spectrum.variants.johnston_qubit_qudit_abs_sep_spectral_necessity",
+    "OpenQuantumProblem15.isSeparable_embedTwoQubit_iff_isPPT"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

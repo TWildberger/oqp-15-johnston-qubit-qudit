@@ -1,0 +1,176 @@
+version: v0.4
+project:
+  name: 'Open Quantum Problem #15 (Qubit-Qudit Spectral Necessity & Block-Embedding): Johnston 2 x (k + 2) Spectral Bound and Peres–Horodecki Block Equivalence'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of the necessity direction of Nathaniel
+    Johnston's (2013, Theorem 1) 2 x (k + 2) qubit-qudit separability-from-spectrum inequality and
+    the exact 2 x (k + 2) two-qubit block-embedding Peres–Horodecki equivalence. Preserves all six
+    foundational bipartite definitions (IsDensityMatrix, partialTranspose, IsPPT, IsSeparable,
+    IsAbsolutelySeparable, IsAbsolutelyPPT) verbatim from FormalConjectures/OpenQuantumProblems/15.lean
+    at google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55 and proves
+    all four public theorems selected in comparator.json: general arbitrary-dimension implication
+    IsAbsolutelySeparable -> IsAbsolutelyPPT (isAbsolutelyPPT_of_isAbsolutelySeparable), Johnston's
+    2 x (k + 2) absolute-PPT spectral necessity bound d(0,0) <= d(1,0) + 2 * sqrt(d(0,1) * d(1,1))
+    via direct-sum magic-Bell compression (separability_from_spectrum.variants.johnston_qubit_qudit_spectral_necessity),
+    the corresponding absolute-separability spectral necessity bound
+    (separability_from_spectrum.variants.johnston_qubit_qudit_abs_sep_spectral_necessity), and the
+    exact 2 x (k + 2) zero-padded two-qubit block-embedding Peres–Horodecki equivalence
+    (isSeparable_embedTwoQubit_iff_isPPT). Companion to TWildberger/oqp-15-vadd-two-qubit-spectrum
+    (commit b0d10e002945900e26390951948df81ea5b8aabb), which formalizes the complete two-qubit
+    necessary-and-sufficient Verstraete–Audenaert–De Bie–De Moor characterization; also bundles
+    reproducible IEEE-754 double-precision Zauner Weyl–Heisenberg SIC-POVM numerical fiducial vectors
+    for dimensions d in {56, 64, 68, 72, 76, 80, 84} in data/m5_max_oqp23_sic_fiducials.json.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  - math.OA
+  - cs.LO
+  msc2020:
+  - '81P40'
+  - '81P15'
+  - '15A60'
+  - '68V20'
+sources:
+- title: 'Separability from spectrum for qubit-qudit states'
+  authors:
+  - Nathaniel Johnston
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/1309.2006
+  location: 'Physical Review A, Vol. 88 (2013), 062330, Theorem 1 (necessity direction)'
+  note: >-
+    Formalizes the necessity direction of Johnston's 2 x (k + 2) spectral criterion via the
+    direct-sum Bell unitary vaddBell (+) I_{2k} and 4 x 4 partial-transpose compression. Placing the
+    largest eigenvalue lambda_1 at d(0,0) and the three smallest eigenvalues lambda_{2k+2} >=
+    lambda_{2k+3} >= lambda_{2k+4} >= 0 at d(0,1), d(1,0), d(1,1) via a permutation unitary yields
+    lambda_1 <= lambda_{2k+3} + 2 * sqrt(lambda_{2k+2} * lambda_{2k+4}). The converse sufficiency
+    direction of Johnston's Theorem 1 for general k >= 1 is not formalized here and remains future
+    work (the k = 0 two-qubit sufficiency direction is proved in the companion repository
+    TWildberger/oqp-15-vadd-two-qubit-spectrum).
+- title: 'Maximally entangled mixed states of two qubits'
+  authors:
+  - Frank Verstraete
+  - Koenraad Audenaert
+  - Tijl De Bie
+  - Bart De Moor
+  type: paper
+  relationship: adapts
+  id: https://arxiv.org/abs/quant-ph/0011110
+  location: 'Physical Review A, Vol. 64 (2001), 012316, Theorem 1'
+  note: >-
+    Adapts the 4 x 4 magic-Bell partial-transpose Rayleigh-quotient discriminant onto the leading
+    Fin 2 x {0, 1} block of C^2 (x) C^{k+2}.
+- title: 'Separability from spectrum (Open Quantum Problem 15)'
+  authors:
+  - Otfried Gühne
+  - Karol Życzkowski
+  type: web
+  relationship: formalizes
+  id: https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum
+  location: 'IQOQI Vienna Open Quantum Problems, Problem 15'
+  note: >-
+    Tracks the open characterization of absolutely separable spectra on C^N (x) C^M and whether
+    absolute PPT implies absolute separability, highlighting Johnston's 2 x M qubit-qudit result.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/OpenQuantumProblems/15.lean
+  relationship: formalizes_conjecture_from
+  note: >-
+    Reuses OpenQuantumProblem15.IsDensityMatrix, OpenQuantumProblem15.partialTranspose,
+    OpenQuantumProblem15.IsPPT, OpenQuantumProblem15.IsSeparable,
+    OpenQuantumProblem15.IsAbsolutelySeparable, and OpenQuantumProblem15.IsAbsolutelyPPT verbatim
+    from google-deepmind/formal-conjectures at commit e67fd72ee1f47cc0f1056536be90f642ba124d55, and
+    formalizes the 2 x (k + 2) spectral necessity variant cited in lines 38-42 of
+    OpenQuantumProblems/15.lean.
+- id: https://github.com/TWildberger/oqp-15-vadd-two-qubit-spectrum/commit/b0d10e002945900e26390951948df81ea5b8aabb
+  relationship: extends
+  note: >-
+    Extends the two-qubit (k = 0) VADD resolution in TWildberger/oqp-15-vadd-two-qubit-spectrum
+    (5 theorems, 2,389 proof LOC) to arbitrary qubit-qudit dimension 2 x (k + 2) for spectral
+    necessity and zero-padded two-qubit block-embedding separability equivalence, sharing the
+    1,398-LOC self-contained two-qubit Peres–Horodecki cone module OQP38PeresHorodecki.lean.
+status:
+  scope: >-
+    Complete unconditional proofs of all four comparator-selected theorems in OpenQuantumProblem15
+    (isAbsolutelyPPT_of_isAbsolutelySeparable,
+    separability_from_spectrum.variants.johnston_qubit_qudit_spectral_necessity,
+    separability_from_spectrum.variants.johnston_qubit_qudit_abs_sep_spectral_necessity, and
+    isSeparable_embedTwoQubit_iff_isPPT) over stock Mathlib v4.36.0 (0 placeholders, 0 custom
+    axioms, 0 compiler trust escapes). General 2 x (k + 2) spectral sufficiency for k >= 1 and the
+    unrestricted arbitrary-(N, M) conjecture OpenQuantumProblem15.separability_from_spectrum for
+    N, M >= 3 remain open / unformalized here; the bundled OQP #23 vectors in
+    data/m5_max_oqp23_sic_fiducials.json are IEEE-754 double-precision numerical fiducials rather
+    than exact algebraic proofs in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via local compile-time Audit.lean axiom and
+      Challenge-vs-Solution declaration-skeleton parity check, check_comparator_parity.lean constant
+      AST check (11 Challenge constants, 0 mismatches), and external leanchecker --fresh Solution
+      kernel replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition alignment with FormalConjectures/OpenQuantumProblems/15.lean at
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55, zero
+    Challenge-vs-Solution constant AST mismatches, strict separation of comparator-selected public
+    theorems from internal supporting modules JohnstonProofs.lean and OQP38PeresHorodecki.lean,
+    explicit scope distinction between 2 x (k + 2) spectral necessity and unformalized k >= 1
+    spectral sufficiency, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OpenQuantumProblem15
+  statements:
+  - source: 'Open Quantum Problem 15 API (arbitrary n x m absolute separability implies absolute PPT)'
+    lean: OpenQuantumProblem15.isAbsolutelyPPT_of_isAbsolutelySeparable
+    module: Solution
+    status: proved
+    note: >-
+      Proves IsAbsolutelySeparable rho -> IsAbsolutelyPPT rho for any finite index types n and m,
+      matching OpenQuantumProblem15.IsAbsolutelySeparable.isAbsolutelyPPT in
+      FormalConjectures/OpenQuantumProblems/15.lean.
+  - source: 'Johnston (2013), Physical Review A 88, 062330, Theorem 1 (2 x (k + 2) absolute-PPT spectral necessity)'
+    lean: OpenQuantumProblem15.separability_from_spectrum.variants.johnston_qubit_qudit_spectral_necessity
+    module: Solution
+    status: proved
+    note: >-
+      Proves for every k : Nat and every absolutely PPT state rho on Fin 2 x Fin (k + 2) unitarily
+      congruent to diagonal(d) with 0 <= d(1,1) <= d(1,0) <= d(0,1) <= d(0,0) on the leading 2 x 2
+      subspace that d(0,0) <= d(1,0) + 2 * sqrt(d(0,1) * d(1,1)). Placing the largest eigenvalue
+      and three smallest eigenvalues of rho into those four coordinates via a permutation unitary
+      recovers Johnston's necessary condition lambda_1 <= lambda_{2k+3} + 2 * sqrt(lambda_{2k+2} *
+      lambda_{2k+4}).
+  - source: 'Johnston (2013), Physical Review A 88, 062330, Theorem 1 (2 x (k + 2) absolute-separability spectral necessity)'
+    lean: OpenQuantumProblem15.separability_from_spectrum.variants.johnston_qubit_qudit_abs_sep_spectral_necessity
+    module: Solution
+    status: proved
+    note: >-
+      Combines isAbsolutelyPPT_of_isAbsolutelySeparable with johnston_qubit_qudit_spectral_necessity
+      to establish d(0,0) <= d(1,0) + 2 * sqrt(d(0,1) * d(1,1)) for every absolutely separable
+      qubit-qudit operator rho on C^2 (x) C^{k+2}.
+  - source: 'Peres (1996) & Horodecki–Horodecki–Horodecki (1996), zero-padded 2 x (k + 2) block-embedding equivalence'
+    lean: OpenQuantumProblem15.isSeparable_embedTwoQubit_iff_isPPT
+    module: Solution
+    status: proved
+    note: >-
+      Proves for every k : Nat and every two-qubit density matrix rho_4 that its canonical
+      zero-padded embedding embedTwoQubit k rho_4 into C^2 (x) C^{k+2} satisfies IsSeparable <->
+      IsPPT via 4 x 4 partial-transpose compression and Kronecker density-matrix lifting.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Marek Kuś, Karol Życzkowski, Frank Verstraete, Koenraad Audenaert, Tijl De Bie, Bart De Moor, Roland Hildebrand, Nathaniel Johnston, Gerhard Zauner, D. M. Appleby, Andrew J. Scott, and Markus Grassl.
